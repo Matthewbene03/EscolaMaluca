@@ -1,5 +1,12 @@
 package application;
 
+import java.util.List;
+import java.util.Scanner;
+
+import controller.AlunoController;
+import entities.Aluno;
+import view.TelaInicial;
+
 public class App {
 
 	public static void main(String[] args) {
@@ -14,6 +21,37 @@ public class App {
 		// Para o usuario acessar e usar o sistema vai ser dados comandos atraves do terminal (console), sendo da propria IDE o cmd.
 		
 		
-
+		// Vou criar um método chamado Run, que quando iniciar o sistema, vai para a pagina de login pedir as credencias para o usuario
+		// Depois, o sistema vai verificar qual o tipo de usuario e monstrar na tela os passos que aquele tipo de usuario pode fazer
+		
+		Scanner sc = new Scanner(System.in);
+		TelaInicial.Run();
+		
+		AlunoController alunoController = new AlunoController();
+		
+		alunoController.postAluno(new Aluno(0, "Matheus", "matheus@gmail.com", 'M'));
+		
+		List<Aluno> lista =  alunoController.getAllAlunos();
+		lista.forEach(a -> System.out.println(a));
+		
+		System.out.println("Finalizado");
+		
+//		Integer respostaUsuario = sc.nextInt();
+//		switch (respostaUsuario) {
+//		case 1: {
+//			TelaLogin.login();
+//			break;
+//		}
+//		case 2: {
+//			TelaLogin.cadastro();
+//			break;
+//		}
+//		case 3: {
+//			System.out.println("Saindo do sistema... Até mais!");
+//			break;
+//		}
+//		default:
+//			throw new IllegalArgumentException("Unexpected value: " + respostaUsuario);
+//		}
 	}
 }
